@@ -1,15 +1,12 @@
-import os
+import numpy as np
 import pandas as pd
-import kagglehub
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.ensemble import RandomForestRegressor as RFR
+from sklearn.ensemble import GradientBoostingRegressor as GBR
+from sklearn.tree import plot_tree
+from sklearn.model_selection import train_test_split, RandomizedSearchCV, GridSearchCV
+from sklearn.metrics import mean_squared_error, r2_score
 
-path = kagglehub.dataset_download(
-    "architsharma01/loan-approval-prediction-dataset"
-)
-
-# List files to see what's inside
-print(os.listdir(path))
-
-# Load the CSV (adjust filename if needed)
-df = pd.read_csv(os.path.join(path, "loan_approval_dataset.csv"))
+df = pd.read_csv('loan_approval_dataset.csv')
 
 print(df.head())
