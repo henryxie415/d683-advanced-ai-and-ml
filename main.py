@@ -3,7 +3,7 @@ import pandas as pd
 from sklearn.ensemble import GradientBoostingClassifier as GBC
 from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.preprocessing import OneHotEncoder
-from sklearn.metrics import mean_squared_error, r2_score
+from sklearn.metrics import recall_score, precision_score, accuracy_score, f1_score
 
 #reading the dataset into the variable
 data = pd.read_csv('loan_approval_dataset.csv')
@@ -27,7 +27,7 @@ df.shape
 print(df.describe())
 
 
-#B1
+#B1 (check)
 #delete duplicate values
 df = df.drop_duplicates()
 print(df.shape)
@@ -85,12 +85,27 @@ for col in numeric_cols:
 
 #B2
 #instantiate the gradient boosting model
+model = GBC()
 
 #B3
 #fit training data to the model
+model.fit(x_train_final, y_train)
+yhat = model.predict(x_test_final)
+
 
 #B4
 #create evaluation metrics (accuracy, precision, recall, F1)
+accuracy_score(yhat, y_test, average='micro')
+accuracy_score(yhat, y_test, average='macro', zero_division=np.nan)
+
+precision_score(yhat, y_test, average='micro')
+precision_score(yhat, y_test, average='macro', zero_division=np.nan)
+
+recall_score(yhat, y_test, average='micro')
+recall_score(yhat, y_test, average='macro', zero_division=np.nan)
+
+f1_score(yhat, y_test, average='micro')
+f1_score(yhat, y_test, average='macro', zero_division=np.nan)
 
 #B5
 #grid serarch cross validation method
