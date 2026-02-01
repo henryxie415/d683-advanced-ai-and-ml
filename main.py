@@ -83,20 +83,19 @@ for col in numeric_cols:
     print(f"{col}: {len(outliers)} outliers")
 
 
-#B2
+#B2 (check)
 #instantiate the gradient boosting model
 model = GBC()
 
-#B3
+#B3 (check)
 #fit training data to the model
 model.fit(x_train_final, y_train)
 yhat = model.predict(x_test_final)
 
 
-#B4
+#B4 (check)
 #create evaluation metrics (accuracy, precision, recall, F1)
-accuracy_score(yhat, y_test, average='micro')
-accuracy_score(yhat, y_test, average='macro', zero_division=np.nan)
+accuracy_score(y_test, yhat)
 
 precision_score(yhat, y_test, average='micro')
 precision_score(yhat, y_test, average='macro', zero_division=np.nan)
@@ -109,8 +108,71 @@ f1_score(yhat, y_test, average='macro', zero_division=np.nan)
 
 #B5
 #grid serarch cross validation method
+grad_boost_classifier = GBC()
+hyperParameterGrid = {
+    'n_estimators': [25, 50, 100],
+    'max_depth': [None, 5, 10],
+    'min_samples_split': [2, 5, 7],
+    'min_samples_leaf': [1, 3, 5]
+}
+grad_boost_grid = GridSearchCV(estimator=grad_boost_classifier, param_grid= hyperParameterGrid, cv=5)
+grad_boost_grid.fit(x_train_final, y_train)
+print("Best Parameters: ", grad_boost_grid.best_params_)
 
 #B6
 #tune hyperparameters
+yHat = grad_boost_grid.predict(x_test_final)
+
+score1 = accuracy_score(y_test, yHat)
+print(f'Accuracy score: ', score1)
+
+score2 = precision_score(yHat, y_test, average='micro')
+print(f'Precision score (micro): ', score2)
+
+score3 = precision_score(yHat, y_test, average='macro', zero_division=np.nan)
+print(f'Precision score (macro): ', score3)
+
+score4 = recall_score(yHat, y_test, average='micro')
+print(f'Recall score (micro): ', score4)
+
+score5 = recall_score(yHat, y_test, average='macro', zero_division=np.nan)
+print(f'Recall score (macro): ', score5)
+
+score6 = f1_score(yHat, y_test, average='micro')
+print(f'f1 score (micro): ', score6)
+
+score7 = f1_score(yHat, y_test, average='macro', zero_division=np.nan)
+print(f'f1 score (macro): ', score7)
 
 #print out the final evaluation metrics
+best_params = grad_boost_grid.best_params_
+best_params['max_depth'] = None
+best_params['min_samples_leaf'] = 3
+best_params['min_samples_split'] = 5
+best_params['n_estimators'] = 100
+grad_boost_grid_reg1 = GBC(**best_params)
+grad_boost_grid_reg1.fit(x_train_final, y_train)
+yHat = grad_boost_grid_reg1.predict(x_test_final)
+
+score1 = accuracy_score(y_test, yHat)
+print(f'Accuracy score: ', score1)
+
+score2 = precision_score(yHat, y_test, average='micro')
+print(f'Precision score (micro): ', score2)
+
+score3 = precision_score(yHat, y_test, average='macro', zero_division=np.nan)
+print(f'Precision score (macro): ', score3)
+
+score4 = recall_score(yHat, y_test, average='micro')
+print(f'Recall score (micro): ', score4)
+
+score5 = recall_score(yHat, y_test, average='macro', zero_division=np.nan)
+print(f'Recall score (macro): ', score5)
+
+score6 = f1_score(yHat, y_test, average='micro')
+print(f'f1 score (micro): ', score6)
+
+score7 = f1_score(yHat, y_test, average='macro', zero_division=np.nan)
+print(f'f1 score (macro): ', score7)
+
+#update comments on everything and submit and watch all the videos
